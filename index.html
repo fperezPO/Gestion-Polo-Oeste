@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>Polo Oeste | Gestión de Información</title>
+    <link
+        rel="icon"
+        type="image/png"
+        href="assets/img/polo-oeste-marca.png"
+    >
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+
+<body>
+
+    <section id="pantalla-autenticacion" class="pantalla-autenticacion">
+        <canvas
+            id="dotfield-acceso"
+            class="dotfield-acceso"
+            aria-hidden="true"
+        ></canvas>
+
+        <div class="marca-acceso" aria-label="Polo Oeste">
+            <img
+                src="assets/img/polo-oeste-marca.png"
+                alt=""
+                class="marca-logo"
+            >
+            <span>Polo Oeste</span>
+        </div>
+
+        <div
+            id="configuracion-inicial"
+            class="tarjeta-autenticacion"
+            hidden
+        >
+            <p class="etiqueta-seguridad">Configuración inicial</p>
+            <h1>Crear administrador</h1>
+            <p>
+                Esta será la primera cuenta con permiso para administrar
+                personal y usuarios.
+            </p>
+
+            <form id="form-configuracion-inicial" autocomplete="off">
+                <div class="campo">
+                    <label for="nombre-admin">Nombre completo</label>
+                    <input id="nombre-admin" type="text" required>
+                </div>
+
+                <div class="campo">
+                    <label for="usuario-admin">Usuario</label>
+                    <input
+                        id="usuario-admin"
+                        type="text"
+                        minlength="3"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="clave-admin">Contraseña</label>
+                    <input
+                        id="clave-admin"
+                        type="password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="confirmar-clave-admin">
+                        Confirmar contraseña
+                    </label>
+                    <input
+                        id="confirmar-clave-admin"
+                        type="password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="boton-primario boton-ancho">
+                    Crear administrador
+                </button>
+            </form>
+
+            <p id="mensaje-configuracion" class="mensaje" aria-live="polite"></p>
+        </div>
+
+        <div id="inicio-sesion" class="tarjeta-autenticacion" hidden>
+            <p class="etiqueta-seguridad">Acceso seguro</p>
+            <h1>Gestión de Información</h1>
+            <p>Ingresá con el usuario asignado por un administrador.</p>
+
+            <form id="form-login" autocomplete="on">
+                <div class="campo">
+                    <label for="usuario-login">Usuario</label>
+                    <input
+                        id="usuario-login"
+                        type="text"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="clave-login">Contraseña</label>
+                    <input
+                        id="clave-login"
+                        type="password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="boton-primario boton-ancho">
+                    Iniciar sesión
+                </button>
+            </form>
+
+            <p id="mensaje-login" class="mensaje" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <div id="aplicacion" hidden>
+        <header class="header">
+            <div class="marca-aplicacion" aria-label="Polo Oeste">
+                <img
+                    src="assets/img/polo-oeste-marca.png"
+                    alt=""
+                    class="marca-logo"
+                >
+                <div>
+                    <span class="marca-nombre">Polo Oeste</span>
+                    <span class="marca-modulo">Gestión de Información</span>
+                </div>
+            </div>
+
+            <div class="sesion-usuario">
+                <div>
+                    <strong id="usuario-sesion"></strong>
+                    <span id="rol-sesion" class="insignia-rol"></span>
+                </div>
+                <button id="cerrar-sesion" type="button" class="boton-secundario">
+                    Cerrar sesión
+                </button>
+            </div>
+        </header>
+
+        <div class="layout">
+            <aside class="sidebar">
+                <nav>
+                    <button type="button" data-page="inicio">
+                        Inicio
+                    </button>
+
+                    <button type="button" data-page="operarios">
+                        Personal
+                    </button>
+
+                    <button
+                        type="button"
+                        data-page="usuarios"
+                        data-admin-only="true"
+                    >
+                        Usuarios
+                    </button>
+
+                    <button type="button" data-page="horas">
+                        Horas
+                    </button>
+
+                    <button type="button" data-page="actividades">
+                        Actividades
+                    </button>
+
+                    <button type="button" data-page="embarques">
+                        Gestión de embarques
+                    </button>
+
+                    <button type="button" data-page="inasistencias">
+                        Inasistencias
+                    </button>
+
+                    <button type="button" data-page="reportes">
+                        Reportes
+                    </button>
+                </nav>
+            </aside>
+
+            <main id="contenido"></main>
+        </div>
+    </div>
+
+    <script src="assets/vendor/jszip.min.js"></script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/dotfield.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/attachments.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/embarques.js"></script>
+    <script src="assets/js/reportes.js"></script>
+    <script src="assets/js/mapa-calor.js"></script>
+    <script src="assets/js/inicio-reportes.js"></script>
+    <script src="assets/js/exportador.js"></script>
+    <script src="assets/js/router.js"></script>
+    <script src="assets/js/app.js"></script>
+
+</body>
+
+</html>

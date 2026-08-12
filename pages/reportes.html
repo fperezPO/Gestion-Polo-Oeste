@@ -1,0 +1,499 @@
+<section class="pagina pagina-reportes">
+    <div class="encabezado-pagina">
+        <div>
+            <h2>Reportes</h2>
+            <p>Importación, clasificación y análisis de archivos operativos.</p>
+        </div>
+
+        <details id="menu-excel-reportes" class="menu-excel">
+            <summary>Acciones de Excel</summary>
+            <div class="menu-excel-opciones">
+                <button
+                    type="button"
+                    data-accion-reporte="descargar-plantilla"
+                >
+                    Descargar plantilla
+                    <span id="detalle-plantilla-reporte">Pickeos diarios</span>
+                </button>
+                <button
+                    type="button"
+                    data-accion-reporte="importar"
+                    data-requiere-admin-reportes
+                >
+                    Importar Excel
+                    <span id="detalle-importar-reporte">
+                        Validar Pickeos diarios
+                    </span>
+                </button>
+                <button
+                    type="button"
+                    data-accion-reporte="exportar"
+                >
+                    Exportar Excel
+                    <span id="detalle-exportar-reporte">
+                        Pickeos diarios filtrados
+                    </span>
+                </button>
+            </div>
+        </details>
+    </div>
+
+    <dialog
+        id="dialogo-operativa-importacion"
+        class="dialogo-operativa-importacion"
+    >
+        <form id="form-operativa-importacion" method="dialog">
+            <span class="etiqueta-estado-reporte">Nueva importación</span>
+            <h3 id="titulo-dialogo-importacion">
+                ¿A qué operativa pertenecen estos datos?
+            </h3>
+            <p id="detalle-dialogo-importacion">
+                La selección vinculará el archivo con su mapa de almacén y
+                no podrá cambiarse después de completar la carga.
+            </p>
+
+            <div class="campo">
+                <label for="operativa-importacion-reportes">Operativa</label>
+                <select
+                    id="operativa-importacion-reportes"
+                    data-requiere-admin-reportes
+                    data-bloqueo-reportes
+                    required
+                ></select>
+            </div>
+
+            <div class="acciones-dialogo-operativa">
+                <button
+                    type="button"
+                    class="boton-secundario"
+                    data-cancelar-operativa-importacion
+                >
+                    Cancelar
+                </button>
+                <label class="boton-primario boton-archivo-dialogo">
+                    Elegir archivo
+                    <input
+                        id="archivo-reporte-excel"
+                        type="file"
+                        accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                    >
+                </label>
+            </div>
+        </form>
+    </dialog>
+
+    <div id="aviso-reportes-lectura" class="aviso-informativo" hidden>
+        Tu usuario tiene acceso de consulta y exportación. Solo un
+        administrador puede importar o eliminar archivos.
+    </div>
+
+    <div class="selector-reporte-compacto">
+        <div>
+            <span class="etiqueta-estado-reporte">Reporte activo</span>
+            <label for="selector-tipo-reporte">Tipo de reporte</label>
+            <p id="descripcion-tipo-reporte-seleccionado">
+                Preparación diaria por ubicación, producto y usuario.
+            </p>
+        </div>
+        <select id="selector-tipo-reporte" aria-label="Tipo de reporte">
+            <option value="pickeos_diarios">Pickeos diarios</option>
+            <option value="almacenamiento_diario">
+                Almacenamiento diario
+            </option>
+            <option value="trace_stock_wis">Trace de stock WIS</option>
+            <option value="productividad_diaria" disabled>
+                Productividad diaria · Próximamente
+            </option>
+        </select>
+    </div>
+
+    <p id="mensaje-reportes" class="mensaje" aria-live="polite"></p>
+
+    <div class="dashboard resumen-reportes">
+        <div class="tarjeta-resumen">
+            <h3>Archivos considerados</h3>
+            <p id="total-importaciones-pickeos" class="numero-resumen">0</p>
+            <span id="detalle-archivos-resumen">
+                Cargas dentro de la selección
+            </span>
+        </div>
+
+        <div id="tarjeta-lineas-reportes" class="tarjeta-resumen">
+            <h3 id="titulo-lineas-reporte">Líneas de pickeo</h3>
+            <p id="total-lineas-pickeos" class="numero-resumen">0</p>
+            <span id="detalle-lineas-resumen">Movimientos consolidados</span>
+        </div>
+
+        <div id="tarjeta-unidades-reportes" class="tarjeta-resumen">
+            <h3 id="titulo-unidades-reporte">Unidades preparadas</h3>
+            <p id="total-unidades-pickeos" class="numero-resumen">0</p>
+            <span id="detalle-unidades-resumen">Suma de cantidades</span>
+        </div>
+
+        <div
+            id="tarjeta-picking-reportes"
+            class="tarjeta-resumen"
+            hidden
+        >
+            <h3>Unidades de picking</h3>
+            <p id="total-unidades-picking-reportes" class="numero-resumen">0</p>
+            <span>Preparación de picking en valor absoluto</span>
+        </div>
+
+        <div class="tarjeta-resumen">
+            <h3>Usuarios</h3>
+            <p id="total-usuarios-pickeos" class="numero-resumen">0</p>
+            <span id="detalle-usuarios-resumen">Usuarios identificados</span>
+        </div>
+
+        <div class="tarjeta-resumen">
+            <h3>Visitas logísticas</h3>
+            <p id="total-visitas-reportes" class="numero-resumen">0</p>
+            <span id="detalle-visitas-resumen">
+                Una por registro con ubicación
+            </span>
+        </div>
+
+        <div class="tarjeta-resumen tarjeta-productividad-sin-base">
+            <h3>Productividad por hora</h3>
+            <p id="total-productividad-reportes" class="numero-resumen">—</p>
+            <span id="detalle-productividad-resumen">
+                Requiere horas directas por usuario y actividad
+            </span>
+        </div>
+    </div>
+
+    <p id="nota-metricas-reportes" class="aviso-informativo nota-metricas">
+        El volumen suma cantidades; el trabajo cuenta registros y las visitas
+        requieren ubicación. La productividad por hora necesita horas fiables
+        por tarea.
+    </p>
+
+    <div class="tarjeta">
+        <div class="cabecera-listado">
+            <div>
+                <h3 id="titulo-datos-consolidados">Pickeos consolidados</h3>
+                <p id="resultado-filtro-pickeos" class="detalle-filtro">
+                    0 registros
+                </p>
+            </div>
+        </div>
+
+        <div class="panel-ciclo-reportes">
+            <div>
+                <span class="etiqueta-estado-reporte">Período común</span>
+                <h4>Ciclo de facturación 21–20</h4>
+                <p id="descripcion-periodo-reportes">
+                    Este rango se aplica al reporte seleccionado. El Mapa de
+                    calor utiliza los movimientos de Pickeos diarios.
+                </p>
+            </div>
+
+            <div class="config-ciclo-reportes">
+                <div class="campo">
+                    <label for="mes-facturacion-reportes">
+                        Mes de facturación
+                    </label>
+                    <input id="mes-facturacion-reportes" type="month">
+                </div>
+
+                <div class="acciones-periodo-reportes">
+                    <button
+                        id="aplicar-ciclo-facturacion"
+                        type="button"
+                        class="boton-secundario"
+                    >
+                        Aplicar ciclo 21–20
+                    </button>
+                    <button
+                        id="limpiar-periodo-reportes"
+                        type="button"
+                        class="boton-enlace"
+                    >
+                        Quitar límite de fechas
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="filtros-reportes">
+            <div class="campo campo-filtro">
+                <label for="filtro-desde-reportes">Fecha desde</label>
+                <input id="filtro-desde-reportes" type="date">
+            </div>
+
+            <div class="campo campo-filtro">
+                <label for="filtro-hasta-reportes">Fecha hasta</label>
+                <input id="filtro-hasta-reportes" type="date">
+            </div>
+
+            <div class="campo campo-filtro">
+                <label for="filtro-usuario-pickeos">Usuario</label>
+                <select id="filtro-usuario-pickeos">
+                    <option value="Todos">Todos los usuarios</option>
+                </select>
+            </div>
+
+            <div class="campo campo-filtro">
+                <label for="filtro-operativa-pickeos">
+                    Operativa de los datos
+                </label>
+                <select id="filtro-operativa-pickeos"></select>
+            </div>
+
+            <div
+                id="campo-filtro-operacion-trace-wis"
+                class="campo campo-filtro campo-operacion-trace"
+                hidden
+            >
+                <label for="filtro-operacion-trace-wis">
+                    Aplicación y operación
+                </label>
+                <select
+                    id="filtro-operacion-trace-wis"
+                    aria-describedby="ayuda-filtro-operacion-trace-wis"
+                >
+                    <option value="Todas">Todas las operaciones</option>
+                </select>
+                <small id="ayuda-filtro-operacion-trace-wis">
+                    Código de aplicación · Descripción de aplicación
+                </small>
+            </div>
+
+            <div
+                id="controles-decathlon-mapa"
+                class="controles-decathlon-mapa"
+                hidden
+            >
+                <div class="campo campo-filtro selector-decathlon-mapa">
+                    <label for="filtro-piso-mapa">Piso</label>
+                    <select id="filtro-piso-mapa">
+                        <option value="Todos">Todos los pisos</option>
+                        <option value="X">X · Piso cero</option>
+                        <option value="Y">Y · Segundo piso</option>
+                        <option value="Z">Z · Tercer piso</option>
+                    </select>
+                </div>
+
+                <div class="campo campo-filtro selector-decathlon-mapa">
+                    <label for="filtro-tipo-ubicacion-mapa">
+                        Tipo de ubicación
+                    </label>
+                    <select id="filtro-tipo-ubicacion-mapa">
+                        <option value="Todos">Todos los tipos</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="campo campo-filtro">
+                <label
+                    id="etiqueta-filtro-texto-reportes"
+                    for="filtro-texto-pickeos"
+                >Producto, ubicación o aplicación</label>
+                <input
+                    id="filtro-texto-pickeos"
+                    type="search"
+                    placeholder="Buscar en los datos"
+                >
+            </div>
+        </div>
+
+        <section
+            id="bloque-mapa-reportes"
+            class="bloque-mapa-reportes"
+            aria-labelledby="titulo-plano-mapa"
+        >
+            <div class="cabecera-listado cabecera-mapa-calor">
+                <div>
+                    <span class="etiqueta-estado-reporte">Mapa de calor</span>
+                    <h3 id="titulo-plano-mapa">Mapa de actividad · Forum</h3>
+                    <p id="estado-fuente-mapa" class="detalle-filtro">
+                        Cargando información de los archivos importados…
+                    </p>
+                </div>
+
+                <div class="controles-mapa-calor">
+                    <div
+                        class="leyenda-mapa-calor"
+                        aria-label="Escala de actividad"
+                    >
+                        <span>Baja</span>
+                        <i data-nivel="1"></i>
+                        <i data-nivel="2"></i>
+                        <i data-nivel="3"></i>
+                        <i data-nivel="4"></i>
+                        <i data-nivel="5"></i>
+                        <span>Alta</span>
+                    </div>
+
+                    <div
+                        class="leyenda-inactividad-mapa"
+                        aria-live="polite"
+                        title="Ubicaciones candidatas a reubicación"
+                    >
+                        <i aria-hidden="true"></i>
+                        <span id="estado-inactividad-mapa">
+                            Inactividad de 3 meses
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <p id="mensaje-mapa-calor" class="mensaje" aria-live="polite"></p>
+
+            <div class="dashboard resumen-mapa-calor">
+                <div class="tarjeta-resumen">
+                    <h3 id="titulo-total-visitas-mapa">Total de movimientos</h3>
+                    <p id="total-visitas-mapa" class="numero-resumen">0</p>
+                    <span id="detalle-total-visitas-mapa">
+                        Registros con ubicación
+                    </span>
+                </div>
+
+                <div class="tarjeta-resumen">
+                    <h3 id="titulo-ubicaciones-visitadas-mapa">Visitas registradas</h3>
+                    <p id="ubicaciones-visitadas-mapa" class="numero-resumen">0</p>
+                    <span id="detalle-ubicaciones-visitadas-mapa">
+                        Cada registro con ubicación cuenta como una visita
+                    </span>
+                </div>
+
+                <div class="tarjeta-resumen">
+                    <h3 id="titulo-ubicacion-maxima-mapa">Mayor frecuencia</h3>
+                    <p id="ubicacion-maxima-mapa" class="numero-resumen texto-resumen">—</p>
+                    <span id="visitas-maxima-mapa">Sin actividad</span>
+                </div>
+
+                <div class="tarjeta-resumen">
+                    <h3>Cobertura</h3>
+                    <p id="cobertura-mapa" class="numero-resumen">0%</p>
+                    <span>Ubicaciones utilizadas</span>
+                </div>
+            </div>
+
+            <div id="detalle-ubicacion-mapa" class="detalle-ubicacion-mapa">
+                Pasá el cursor por el plano para consultar una ubicación.
+            </div>
+
+            <div id="mapa-calor-vacio" class="estado-vacio-mapa" hidden></div>
+
+            <div id="mapa-calor-scroll" class="mapa-calor-scroll">
+                <div
+                    id="encabezado-forum-mapa"
+                    class="encabezado-plano-calor"
+                    aria-hidden="true"
+                >
+                    <span></span>
+                    <strong>Ubicaciones 001–080</strong>
+                    <em>Calle</em>
+                    <strong>Ubicaciones 091–156</strong>
+                </div>
+                <div
+                    id="mapa-calor-contenedor"
+                    class="plano-calor"
+                    aria-label="Mapa de actividad por ubicación"
+                ></div>
+            </div>
+        </section>
+
+        <div class="cabecera-listado cabecera-detalle-pickeos">
+            <div>
+                <h3 id="titulo-detalle-reporte">Detalle de movimientos</h3>
+                <p id="descripcion-detalle-reporte" class="detalle-filtro">
+                    Consultá los registros filtrados solo cuando los necesites.
+                </p>
+            </div>
+
+            <button
+                id="alternar-detalle-pickeos"
+                type="button"
+                class="boton-secundario"
+                aria-expanded="false"
+                aria-controls="panel-detalle-pickeos"
+            >
+                Ver detalle (0)
+            </button>
+        </div>
+
+        <div id="panel-detalle-pickeos" class="panel-detalle-pickeos" hidden>
+            <div class="paginacion-reportes">
+                <p id="estado-paginacion-pickeos" class="detalle-filtro">
+                    Mostrando 0–0 de 0
+                </p>
+
+                <div class="controles-paginacion-reportes">
+                    <label for="filas-por-pagina-pickeos">
+                        Filas por página
+                    </label>
+                    <select id="filas-por-pagina-pickeos">
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                    <button
+                        id="pagina-anterior-pickeos"
+                        type="button"
+                        class="boton-enlace"
+                    >
+                        Anterior
+                    </button>
+                    <button
+                        id="pagina-siguiente-pickeos"
+                        type="button"
+                        class="boton-enlace"
+                    >
+                        Siguiente
+                    </button>
+                </div>
+            </div>
+
+            <div class="contenedor-tabla">
+                <table>
+                    <thead>
+                        <tr id="encabezados-tabla-reporte">
+                            <th>Operativa</th>
+                            <th>Ubicación</th>
+                            <th>Producto</th>
+                            <th>Descripción</th>
+                            <th>Cantidad preparada</th>
+                            <th>Fecha y hora</th>
+                            <th>Usuario</th>
+                            <th>Archivo de origen</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-pickeos-diarios"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="tarjeta">
+        <div class="cabecera-listado">
+            <div>
+                <h3>Historial de importaciones</h3>
+                <p class="detalle-filtro">
+                    Permite identificar y revertir cada carga por separado.
+                </p>
+            </div>
+        </div>
+
+        <div class="contenedor-tabla">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Archivo</th>
+                        <th>Tipo</th>
+                        <th>Operativa</th>
+                        <th>Período</th>
+                        <th>Registros</th>
+                        <th>Unidades</th>
+                        <th>Importado por</th>
+                        <th>Fecha de importación</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-importaciones-reportes"></tbody>
+            </table>
+        </div>
+    </div>
+</section>

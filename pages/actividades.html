@@ -1,0 +1,546 @@
+<section class="pagina catalogo-reglas-wis">
+    <style>
+        .catalogo-reglas-wis .resumen-catalogo {
+            margin-bottom: 24px;
+        }
+
+        .catalogo-reglas-wis .nota-metricas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .catalogo-reglas-wis .nota-metricas div {
+            padding: 14px 16px;
+            border: 1px solid var(--gris-200);
+            border-radius: 10px;
+            background: var(--gris-50);
+        }
+
+        .catalogo-reglas-wis .nota-metricas strong,
+        .catalogo-reglas-wis .nota-metricas span {
+            display: block;
+        }
+
+        .catalogo-reglas-wis .nota-metricas strong {
+            margin-bottom: 5px;
+            color: var(--gris-900);
+        }
+
+        .catalogo-reglas-wis .nota-metricas span {
+            color: var(--gris-600);
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .catalogo-reglas-wis .filtros-catalogo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .catalogo-reglas-wis .campo-busqueda-catalogo {
+            grid-column: span 2;
+        }
+
+        .catalogo-reglas-wis .grupo-indicadores-regla {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 10px;
+            margin: 4px 0 20px;
+            padding: 16px;
+            border: 1px solid var(--verde-borde);
+            border-radius: 10px;
+            background: var(--verde-suave);
+        }
+
+        .catalogo-reglas-wis .grupo-indicadores-regla legend {
+            padding: 0 7px;
+            color: var(--verde-profundo);
+            font-weight: 750;
+        }
+
+        .catalogo-reglas-wis .selector-categoria-volumen {
+            grid-column: 1 / -1;
+            max-width: 520px;
+        }
+
+        .catalogo-reglas-wis .selector-categoria-volumen small {
+            display: block;
+            margin-top: 6px;
+            color: var(--gris-600);
+            line-height: 1.4;
+        }
+
+        .catalogo-reglas-wis .opcion-indicador-regla {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            color: var(--gris-800);
+            font-size: 13px;
+            line-height: 1.35;
+        }
+
+        .catalogo-reglas-wis .opcion-indicador-regla input {
+            width: 17px;
+            height: 17px;
+            margin-top: 1px;
+            accent-color: var(--verde-hover);
+        }
+
+        .catalogo-reglas-wis .opcion-indicador-regla input:disabled + span {
+            color: var(--gris-400);
+        }
+
+        .catalogo-reglas-wis .etiquetas-regla {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            min-width: 190px;
+        }
+
+        .catalogo-reglas-wis .etiqueta-regla {
+            display: inline-flex;
+            padding: 4px 7px;
+            border: 1px solid var(--gris-200);
+            border-radius: 999px;
+            background: var(--gris-50);
+            color: var(--gris-700);
+            font-size: 11px;
+            font-weight: 750;
+            white-space: nowrap;
+        }
+
+        .catalogo-reglas-wis .etiqueta-regla.activa {
+            border-color: var(--verde-borde);
+            background: var(--verde-suave);
+            color: var(--verde-profundo);
+        }
+
+        .catalogo-reglas-wis .etiqueta-regla.categoria-picking {
+            border-color: #c9cee9;
+            background: #f0f2ff;
+            color: #454b84;
+        }
+
+        .catalogo-reglas-wis .etiqueta-regla.categoria-operativo {
+            border-color: #e5d29c;
+            background: var(--ambar-suave);
+            color: var(--ambar);
+        }
+
+        .catalogo-reglas-wis .etiqueta-regla.categoria-ninguno {
+            border-color: var(--gris-200);
+            background: var(--gris-50);
+            color: var(--gris-600);
+        }
+
+        .catalogo-reglas-wis .estado-regla {
+            display: inline-flex;
+            padding: 5px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .catalogo-reglas-wis .estado-regla.incluido {
+            background: var(--verde-suave);
+            color: var(--verde-profundo);
+        }
+
+        .catalogo-reglas-wis .estado-regla.excluido {
+            background: var(--rojo-suave);
+            color: var(--rojo);
+        }
+
+        .catalogo-reglas-wis .estado-regla.pendiente {
+            background: var(--ambar-suave);
+            color: var(--ambar);
+        }
+
+        .catalogo-reglas-wis .acciones-regla {
+            display: flex;
+            gap: 8px;
+        }
+
+        .catalogo-reglas-wis .acciones-regla button {
+            min-height: 34px;
+            padding: 6px 9px;
+        }
+
+        .catalogo-reglas-wis .tabla-reglas td {
+            vertical-align: top;
+        }
+
+        .catalogo-reglas-wis .detalle-clave-regla {
+            display: grid;
+            min-width: 220px;
+            gap: 4px;
+        }
+
+        .catalogo-reglas-wis .detalle-clave-regla small,
+        .catalogo-reglas-wis .detalle-vigencia-regla small {
+            color: var(--gris-600);
+        }
+
+        .catalogo-reglas-wis .detalle-vigencia-regla {
+            min-width: 145px;
+            line-height: 1.45;
+        }
+
+        .catalogo-reglas-wis .cabecera-historial {
+            cursor: pointer;
+            color: var(--gris-900);
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .catalogo-reglas-wis .cabecera-historial + div {
+            margin-top: 18px;
+        }
+
+        .catalogo-reglas-wis [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 720px) {
+            .catalogo-reglas-wis .campo-busqueda-catalogo {
+                grid-column: auto;
+            }
+        }
+    </style>
+
+    <div class="encabezado-pagina">
+        <div>
+            <h2>Actividades y reglas WIS</h2>
+            <p>
+                Catálogo que determina cómo participa cada movimiento en los
+                indicadores, el mapa de calor y el resumen de Inicio.
+            </p>
+        </div>
+    </div>
+
+    <p class="aviso-informativo">
+        Las reglas se aplican por operativa, aplicación, descripción, signo y
+        vigencia. Una descripción exacta tiene prioridad sobre el comodín
+        <strong>*</strong>. Los cambios recalculan los reportes con el catálogo
+        vigente y quedan registrados en el historial.
+    </p>
+
+    <div class="nota-metricas" aria-label="Diferencia entre indicadores">
+        <div>
+            <strong>Volumen facturable</strong>
+            <span>Recepción, almacenamiento y expedición que se cobran al cliente.</span>
+        </div>
+        <div>
+            <strong>Volumen de picking</strong>
+            <span>Unidades preparadas en PRD095, separadas de la facturación general.</span>
+        </div>
+        <div>
+            <strong>Otros volúmenes operativos</strong>
+            <span>Inventario y devoluciones que representan trabajo, pero no facturación.</span>
+        </div>
+        <div>
+            <strong>Productividad</strong>
+            <span>Se calculará al relacionar volumen con horas directas confiables.</span>
+        </div>
+    </div>
+
+    <div class="dashboard resumen-catalogo">
+        <div class="tarjeta-resumen">
+            <h3>Reglas configuradas</h3>
+            <p id="total-reglas-wis" class="numero-resumen">0</p>
+            <span id="detalle-reglas-vigentes-wis">0 vigentes hoy</span>
+        </div>
+        <div class="tarjeta-resumen">
+            <h3>Facturación cliente</h3>
+            <p id="total-reglas-facturables-wis" class="numero-resumen">0</p>
+            <span>Reglas con volumen facturable</span>
+        </div>
+        <div class="tarjeta-resumen">
+            <h3>Picking</h3>
+            <p id="total-reglas-picking-wis" class="numero-resumen">0</p>
+            <span>Reglas de unidades preparadas</span>
+        </div>
+        <div class="tarjeta-resumen">
+            <h3>Otros operativos</h3>
+            <p id="total-reglas-operativas-wis" class="numero-resumen">0</p>
+            <span>Inventario y devoluciones</span>
+        </div>
+    </div>
+
+    <div id="aviso-lectura-reglas-wis" class="aviso-informativo" hidden>
+        Tenés acceso de consulta. Solo un administrador puede crear, editar,
+        eliminar o restaurar reglas.
+    </div>
+
+    <div id="panel-form-regla-wis" class="tarjeta" hidden>
+        <div class="cabecera-listado">
+            <div>
+                <h3 id="titulo-form-regla-wis">Nueva regla</h3>
+                <p class="detalle-filtro">
+                    Usá <strong>*</strong> para aplicar a todas las operativas o
+                    a cualquier descripción de la aplicación.
+                </p>
+            </div>
+            <button
+                id="restaurar-reglas-wis"
+                type="button"
+                class="boton-secundario"
+            >
+                Restaurar predeterminadas
+            </button>
+        </div>
+
+        <form id="form-regla-wis" autocomplete="off">
+            <input id="id-regla-wis" type="hidden">
+            <div class="form-grid">
+                <div class="campo">
+                    <label for="operativa-regla-wis">Operativa</label>
+                    <select id="operativa-regla-wis" required>
+                        <option value="*">* · Todas</option>
+                        <option value="Forum">Forum</option>
+                        <option value="DirecTV">DirecTV</option>
+                        <option value="Decathlon">Decathlon</option>
+                        <option value="Libre">Libre</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="aplicacion-regla-wis">Aplicación</label>
+                    <input
+                        id="aplicacion-regla-wis"
+                        type="text"
+                        maxlength="40"
+                        placeholder="Ej.: PRD095"
+                        required
+                    >
+                </div>
+                <div class="campo">
+                    <label for="descripcion-regla-wis">
+                        Descripción de aplicación
+                    </label>
+                    <input
+                        id="descripcion-regla-wis"
+                        type="text"
+                        maxlength="160"
+                        value="*"
+                        required
+                    >
+                </div>
+                <div class="campo">
+                    <label for="signo-regla-wis">Signo</label>
+                    <select id="signo-regla-wis" required>
+                        <option value="positivo">Positivo</option>
+                        <option value="negativo">Negativo</option>
+                        <option value="cero">Cero</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="actividad-regla-wis">Actividad logística</label>
+                    <input
+                        id="actividad-regla-wis"
+                        type="text"
+                        list="actividades-logisticas-wis"
+                        maxlength="100"
+                        placeholder="Ej.: Preparación de picking"
+                        required
+                    >
+                    <datalist id="actividades-logisticas-wis">
+                        <option value="Preparación de picking"></option>
+                        <option value="Almacenamiento agrupado"></option>
+                        <option value="Almacenamiento fraccionado"></option>
+                        <option value="Recepción"></option>
+                        <option value="Expedición"></option>
+                        <option value="Inventario"></option>
+                        <option value="Ajuste de inventario"></option>
+                        <option value="Devolución de picking"></option>
+                    </datalist>
+                </div>
+                <div class="campo">
+                    <label for="estado-regla-wis">Estado</label>
+                    <select id="estado-regla-wis" required>
+                        <option value="incluido">Incluido</option>
+                        <option value="excluido">Excluido</option>
+                        <option value="pendiente">Pendiente</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="vigencia-desde-regla-wis">Vigencia desde</label>
+                    <input id="vigencia-desde-regla-wis" type="date">
+                </div>
+                <div class="campo">
+                    <label for="vigencia-hasta-regla-wis">Vigencia hasta</label>
+                    <input id="vigencia-hasta-regla-wis" type="date">
+                </div>
+            </div>
+
+            <fieldset class="grupo-indicadores-regla">
+                <legend>Participación en indicadores</legend>
+                <div class="campo selector-categoria-volumen">
+                    <label for="categoria-volumen-regla-wis">
+                        Categoría del volumen
+                    </label>
+                    <select id="categoria-volumen-regla-wis" required>
+                        <option value="ninguno">No sumar unidades</option>
+                        <option value="facturable">Facturación cliente</option>
+                        <option value="picking">Picking</option>
+                        <option value="operativo">Otro volumen operativo</option>
+                    </select>
+                    <small>
+                        Cada movimiento puede sumar unidades en una sola
+                        categoría para evitar duplicaciones.
+                    </small>
+                </div>
+                <label class="opcion-indicador-regla">
+                    <input id="operacion-regla-wis" type="checkbox">
+                    <span>Contar el registro como operación de trabajo.</span>
+                </label>
+                <label class="opcion-indicador-regla">
+                    <input id="mapa-regla-wis" type="checkbox">
+                    <span>Usar su ubicación en el mapa de calor.</span>
+                </label>
+                <label class="opcion-indicador-regla">
+                    <input id="inicio-regla-wis" type="checkbox">
+                    <span>Mostrar la actividad en el resumen de Inicio.</span>
+                </label>
+            </fieldset>
+
+            <div class="acciones-formulario">
+                <button type="submit" class="boton-primario">
+                    Guardar regla
+                </button>
+                <button
+                    id="cancelar-edicion-regla-wis"
+                    type="button"
+                    class="boton-secundario"
+                    hidden
+                >
+                    Cancelar edición
+                </button>
+            </div>
+        </form>
+        <p id="mensaje-regla-wis" class="mensaje" aria-live="polite"></p>
+    </div>
+
+    <div class="tarjeta">
+        <div class="cabecera-listado">
+            <div>
+                <h3>Catálogo vigente</h3>
+                <p id="resultado-filtros-reglas-wis" class="detalle-filtro">
+                    0 reglas
+                </p>
+            </div>
+        </div>
+
+        <div class="filtros-catalogo">
+            <div class="campo campo-busqueda-catalogo">
+                <label for="buscar-regla-wis">Buscar</label>
+                <input
+                    id="buscar-regla-wis"
+                    type="search"
+                    placeholder="Aplicación, descripción o actividad"
+                >
+            </div>
+            <div class="campo">
+                <label for="filtro-operativa-regla-wis">Operativa</label>
+                <select id="filtro-operativa-regla-wis">
+                    <option value="todas">Todas</option>
+                    <option value="*">Comodín · Todas</option>
+                    <option value="Forum">Forum</option>
+                    <option value="DirecTV">DirecTV</option>
+                    <option value="Decathlon">Decathlon</option>
+                    <option value="Libre">Libre</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="filtro-estado-regla-wis">Estado</label>
+                <select id="filtro-estado-regla-wis">
+                    <option value="todos">Todos</option>
+                    <option value="incluido">Incluido</option>
+                    <option value="excluido">Excluido</option>
+                    <option value="pendiente">Pendiente</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="filtro-vigencia-regla-wis">Vigencia</label>
+                <select id="filtro-vigencia-regla-wis">
+                    <option value="todas">Todas</option>
+                    <option value="vigentes">Vigentes hoy</option>
+                    <option value="futuras">Futuras</option>
+                    <option value="vencidas">Vencidas</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="filtro-categoria-volumen-regla-wis">
+                    Categoría de volumen
+                </label>
+                <select id="filtro-categoria-volumen-regla-wis">
+                    <option value="todas">Todas</option>
+                    <option value="facturable">Facturación cliente</option>
+                    <option value="picking">Picking</option>
+                    <option value="operativo">Otro volumen operativo</option>
+                    <option value="ninguno">No suma unidades</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="filtro-actividad-regla-wis">Actividad</label>
+                <select id="filtro-actividad-regla-wis">
+                    <option value="todas">Todas las actividades</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="contenedor-tabla">
+            <table class="tabla-reglas">
+                <thead>
+                    <tr>
+                        <th>Operativa</th>
+                        <th>Aplicación y descripción</th>
+                        <th>Signo</th>
+                        <th>Actividad</th>
+                        <th>Vigencia</th>
+                        <th>Estado</th>
+                        <th>Indicadores</th>
+                        <th>Versión</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-reglas-wis"></tbody>
+            </table>
+        </div>
+        <p id="sin-reglas-wis" class="aviso-informativo" hidden>
+            No hay reglas que coincidan con los filtros seleccionados.
+        </p>
+    </div>
+
+    <details class="tarjeta">
+        <summary class="cabecera-historial">Historial de cambios</summary>
+        <div>
+            <p class="texto-secundario">
+                Auditoría local de altas, modificaciones, eliminaciones y
+                restauraciones. Se conservan los últimos 500 eventos.
+            </p>
+            <div class="contenedor-tabla">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Acción</th>
+                            <th>Regla</th>
+                            <th>Versión</th>
+                            <th>Usuario</th>
+                            <th>Cambio</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-historial-reglas-wis"></tbody>
+                </table>
+            </div>
+            <p id="sin-historial-reglas-wis" class="detalle-filtro">
+                Todavía no hay cambios manuales registrados.
+            </p>
+        </div>
+    </details>
+</section>

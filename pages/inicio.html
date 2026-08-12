@@ -1,0 +1,379 @@
+<section class="pagina">
+
+    <div class="encabezado-pagina">
+        <div>
+            <h2>Inicio</h2>
+            <p>Resumen ejecutivo de la actividad logística del depósito.</p>
+        </div>
+
+        <button
+            type="button"
+            class="boton-exportar"
+            data-exportar-excel="todo"
+        >
+            Exportar todo a Excel
+        </button>
+    </div>
+
+    <section
+        class="tarjeta panel-actividad-inicio"
+        aria-labelledby="titulo-actividad-inicio"
+    >
+        <div class="cabecera-actividad-inicio">
+            <div class="presentacion-actividad-inicio">
+                <div>
+                    <span class="etiqueta-estado-reporte">
+                        Resumen operativo
+                    </span>
+                    <h3 id="titulo-actividad-inicio">
+                        Actividad operativa del depósito
+                    </h3>
+                    <p class="texto-secundario">
+                        Consultá por separado el volumen facturable, las
+                        unidades de picking, el trabajo y las visitas. Para
+                        analizar ubicaciones, productos o reglas específicas,
+                        abrí Reportes.
+                    </p>
+                </div>
+
+                <button
+                    id="abrir-reportes-desde-inicio"
+                    type="button"
+                    class="boton-secundario boton-ir-reportes-inicio"
+                >
+                    Profundizar en Reportes
+                </button>
+            </div>
+
+            <div class="filtros-actividad-inicio">
+                <div class="campo">
+                    <label for="filtro-operativa-grafico-inicio">
+                        Operativa · aplica a todo Inicio
+                    </label>
+                    <select id="filtro-operativa-grafico-inicio">
+                        <option value="Todas">Todas las operativas</option>
+                        <option value="Forum">Forum</option>
+                        <option value="DirecTV">DirecTV</option>
+                        <option value="Decathlon">Decathlon</option>
+                        <option value="Libre">Libre</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="filtro-aplicacion-grafico-inicio">
+                        Tarea operativa
+                    </label>
+                    <select id="filtro-aplicacion-grafico-inicio">
+                        <option value="Todas">Todas las tareas</option>
+                    </select>
+                    <small>
+                        Recepción, almacenamiento, expedición y picking.
+                    </small>
+                </div>
+
+                <div class="campo">
+                    <label for="mes-grafico-inicio">
+                        Mes de referencia
+                    </label>
+                    <input id="mes-grafico-inicio" type="month">
+                </div>
+
+                <div class="campo">
+                    <label for="filtro-desde-grafico-inicio">Desde</label>
+                    <input id="filtro-desde-grafico-inicio" type="date">
+                </div>
+
+                <div class="campo">
+                    <label for="filtro-hasta-grafico-inicio">Hasta</label>
+                    <input id="filtro-hasta-grafico-inicio" type="date">
+                </div>
+            </div>
+
+            <div class="acciones-periodo-inicio">
+                <span>Períodos rápidos:</span>
+                <button
+                    id="aplicar-ciclo-grafico-inicio"
+                    type="button"
+                    class="boton-secundario boton-periodo-inicio activo"
+                    aria-pressed="true"
+                >
+                    Ciclo 21–20
+                </button>
+                <button
+                    id="aplicar-mes-grafico-inicio"
+                    type="button"
+                    class="boton-secundario boton-periodo-inicio"
+                    aria-pressed="false"
+                >
+                    Mes completo
+                </button>
+                <strong id="detalle-modo-periodo-inicio">
+                    Período activo: ciclo de facturación
+                </strong>
+            </div>
+        </div>
+
+        <div class="dashboard indicadores-gestion-inicio">
+            <div class="tarjeta-resumen">
+                <h3>Horas</h3>
+                <p id="total-horas" class="numero-resumen">0</p>
+                <span id="detalle-horas-inicio">Todas las operativas</span>
+            </div>
+
+            <div class="tarjeta-resumen">
+                <h3>Inasistencias</h3>
+                <p id="total-inasistencias" class="numero-resumen">0</p>
+                <span id="detalle-inasistencias-inicio">
+                    Todas las operativas
+                </span>
+            </div>
+
+            <div class="tarjeta-resumen">
+                <h3>Embarques activos</h3>
+                <p id="total-embarques-activos" class="numero-resumen">0</p>
+                <span id="detalle-embarques-inicio">
+                    Todas las operativas
+                </span>
+            </div>
+        </div>
+
+        <p
+            id="estado-grafico-inicio"
+            class="detalle-filtro estado-grafico-inicio"
+            aria-live="polite"
+        >
+            Cargando actividad…
+        </p>
+
+        <div class="dashboard resumen-actividad-inicio">
+            <div class="tarjeta-resumen tarjeta-resumen-compacta">
+                <h3>Volumen facturable</h3>
+                <p id="total-unidades-inicio" class="numero-resumen">0</p>
+                <span>Recepción, almacenamiento y expedición</span>
+            </div>
+
+            <div class="tarjeta-resumen tarjeta-resumen-compacta">
+                <h3>Unidades de picking</h3>
+                <p id="total-unidades-picking-inicio" class="numero-resumen">0</p>
+                <span>Preparación de picking, no facturable</span>
+            </div>
+
+            <div class="tarjeta-resumen tarjeta-resumen-compacta">
+                <h3>Operaciones de trabajo</h3>
+                <p id="total-movimientos-inicio" class="numero-resumen">0</p>
+                <span>Filas habilitadas por el catálogo</span>
+            </div>
+
+            <div class="tarjeta-resumen tarjeta-resumen-compacta">
+                <h3>Usuarios activos</h3>
+                <p id="total-usuarios-inicio" class="numero-resumen">0</p>
+                <span>Personas con actividad</span>
+            </div>
+
+            <div class="tarjeta-resumen tarjeta-resumen-compacta">
+                <h3>Visitas logísticas</h3>
+                <p id="total-ubicaciones-inicio" class="numero-resumen">0</p>
+                <span>Cada operación de mapa con ubicación válida</span>
+            </div>
+
+            <div class="tarjeta-resumen tarjeta-resumen-compacta">
+                <h3>Productividad por hora</h3>
+                <p id="total-productividad-inicio" class="numero-resumen">—</p>
+                <span>Sin horas fiables por tarea</span>
+            </div>
+        </div>
+
+        <div class="graficos-inicio-grid">
+            <article class="contenedor-grafico-inicio">
+                <div class="cabecera-grafico-inicio">
+                    <div>
+                        <span class="etiqueta-grafico-inicio">Tendencia</span>
+                        <h4 id="titulo-grafico-inicio">
+                            Volumen facturable por día
+                        </h4>
+                        <p
+                            id="detalle-grafico-inicio"
+                            class="detalle-filtro"
+                        ></p>
+                    </div>
+                    <div class="controles-tendencia-inicio">
+                        <div class="campo campo-metrica-tendencia-inicio">
+                            <label for="metrica-tendencia-inicio">
+                                Mostrar
+                            </label>
+                            <select id="metrica-tendencia-inicio">
+                                <option value="facturable">
+                                    Volumen facturable
+                                </option>
+                                <option value="picking">
+                                    Unidades de picking
+                                </option>
+                                <option value="operaciones">
+                                    Operaciones de trabajo
+                                </option>
+                            </select>
+                        </div>
+                        <span id="pico-grafico-inicio" class="insignia"></span>
+                    </div>
+                </div>
+
+                <div
+                    class="leyenda-comparacion-inicio"
+                    aria-label="Referencias del gráfico"
+                >
+                    <span>
+                        <i class="muestra-periodo-actual-inicio"></i>
+                        Período seleccionado
+                    </span>
+                    <span>
+                        <i class="muestra-periodo-anterior-inicio"></i>
+                        <span id="etiqueta-periodo-anterior-inicio">
+                            Período anterior
+                        </span>
+                    </span>
+                </div>
+
+                <div
+                    id="grafico-operativo-inicio"
+                    class="grafico-operativo-inicio"
+                    role="img"
+                    aria-label="Evolución diaria del volumen facturable"
+                ></div>
+            </article>
+
+            <div class="columna-derecha-inicio">
+                <article
+                    class="contenedor-grafico-inicio contenedor-tareas-inicio"
+                >
+                    <div class="cabecera-grafico-inicio">
+                        <div>
+                            <span class="etiqueta-grafico-inicio">
+                                Distribución
+                            </span>
+                            <h4 id="titulo-distribucion-inicio">
+                                Operaciones por tarea
+                            </h4>
+                            <p
+                                id="detalle-distribucion-inicio"
+                                class="detalle-filtro"
+                            >
+                                Recuento de trabajo según cada tarea.
+                            </p>
+                        </div>
+                        <span
+                            id="pico-distribucion-inicio"
+                            class="insignia"
+                        ></span>
+                    </div>
+
+                    <div
+                        id="grafico-distribucion-inicio"
+                        class="grafico-operativo-inicio grafico-distribucion-inicio"
+                        role="img"
+                        aria-label="Distribución de operaciones por tarea"
+                    ></div>
+                </article>
+
+                <article
+                    class="contenedor-grafico-inicio resumen-embarques-inicio"
+                    aria-labelledby="titulo-embarques-periodo-inicio"
+                >
+                    <div class="cabecera-grafico-inicio">
+                        <div>
+                            <span class="etiqueta-grafico-inicio">
+                                Embarques
+                            </span>
+                            <h4 id="titulo-embarques-periodo-inicio">
+                                Resumen del período
+                            </h4>
+                            <p
+                                id="detalle-embarques-periodo-inicio"
+                                class="detalle-filtro"
+                            >
+                                ETA y llegadas confirmadas según los filtros.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="cifras-embarques-inicio">
+                        <div>
+                            <span>Programados</span>
+                            <strong id="embarques-programados-inicio">0</strong>
+                            <small>ETA en el período</small>
+                        </div>
+                        <div>
+                            <span>Recibidos</span>
+                            <strong id="embarques-recibidos-inicio">0</strong>
+                            <small>Llegada confirmada</small>
+                        </div>
+                    </div>
+
+                    <div class="metas-embarques-inicio">
+                        <div>
+                            <span>Control / ingreso · 48 h</span>
+                            <strong id="meta-control-inicio">Sin recepciones</strong>
+                        </div>
+                        <div>
+                            <span>Crossdocking · 48 h</span>
+                            <strong id="meta-crossdocking-inicio">Sin recepciones</strong>
+                        </div>
+                        <div>
+                            <span>Almacenamiento · 72 h</span>
+                            <strong id="meta-almacenamiento-inicio">Sin recepciones</strong>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <article
+            class="contenedor-grafico-inicio top-operarios-inicio"
+            aria-labelledby="titulo-top-operarios-inicio"
+        >
+            <div class="cabecera-grafico-inicio cabecera-top-operarios-inicio">
+                <div>
+                    <span class="etiqueta-grafico-inicio">Equipo</span>
+                    <h4 id="titulo-top-operarios-inicio">Top de operarios</h4>
+                    <p id="detalle-top-operarios-inicio" class="detalle-filtro">
+                        Mismo período, operativa y tarea del resumen superior.
+                    </p>
+                </div>
+
+                <div class="campo campo-metrica-top-inicio">
+                    <label for="metrica-top-operarios-inicio">
+                        Ordenar por
+                    </label>
+                    <select id="metrica-top-operarios-inicio">
+                        <option value="volumen">Volumen facturable</option>
+                        <option value="picking">Unidades de picking</option>
+                        <option value="operaciones">Operaciones de trabajo</option>
+                        <option value="visitas">Visitas logísticas</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="contenedor-tabla contenedor-tabla-top-inicio">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Posición</th>
+                            <th>Operario / usuario WMS</th>
+                            <th>Volumen facturable</th>
+                            <th>Unidades de picking</th>
+                            <th>Operaciones</th>
+                            <th>Visitas</th>
+                            <th>Productividad por hora</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-top-operarios-inicio"></tbody>
+                </table>
+            </div>
+
+            <p class="nota-productividad-top-inicio">
+                El ranking operativo ya está disponible. La columna por hora se
+                activará cuando Horas registre tiempo por usuario, fecha y tarea.
+            </p>
+        </article>
+    </section>
+
+</section>

@@ -1,0 +1,248 @@
+<section class="pagina">
+    <div class="encabezado-pagina">
+        <div>
+            <h2>Gestión de embarques</h2>
+            <p>
+                Seguimiento de ETA, llegada, control, crossdocking y
+                almacenamiento por contenedor.
+            </p>
+        </div>
+
+        <button
+            type="button"
+            class="boton-exportar"
+            data-exportar-excel="embarques"
+        >
+            Exportar Excel
+        </button>
+    </div>
+
+    <div id="aviso-embarques-lectura" class="aviso-informativo" hidden>
+        Tu usuario tiene acceso de lectura. Solo un administrador puede crear,
+        actualizar o eliminar embarques.
+    </div>
+
+    <div class="tarjeta" data-requiere-admin-embarques>
+        <h3 id="titulo-form-embarque">Registrar embarque</h3>
+        <p class="texto-secundario">
+            Registrá la fecha y hora real de cada hito. El sistema calcula el
+            cumplimiento de las metas automáticamente.
+        </p>
+
+        <form id="form-embarque" autocomplete="off">
+            <input id="embarque-id" type="hidden">
+
+            <div class="form-grid">
+                <div class="campo">
+                    <label for="referencia-embarque">Referencia</label>
+                    <input
+                        id="referencia-embarque"
+                        type="text"
+                        placeholder="Ejemplo: EMB-2026-001"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="operativa-embarque">Operativa</label>
+                    <select id="operativa-embarque" required>
+                        <option value="">Seleccionar operativa</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="origen-embarque">Proveedor u origen</label>
+                    <input
+                        id="origen-embarque"
+                        type="text"
+                        placeholder="Proveedor, puerto o ciudad"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="tipo-carga-embarque">Tipo de carga</label>
+                    <select id="tipo-carga-embarque" required>
+                        <option value="">Seleccionar tipo</option>
+                        <option value="Contenedor 20 pies">Contenedor 20 pies</option>
+                        <option value="Contenedor 40 pies">Contenedor 40 pies</option>
+                        <option value="Camión">Camión</option>
+                        <option value="Carga aérea">Carga aérea</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="bultos-embarque">Bultos</label>
+                    <input id="bultos-embarque" type="number" min="0" step="1">
+                </div>
+
+                <div class="campo">
+                    <label for="pallets-embarque">Pallets estimados</label>
+                    <input id="pallets-embarque" type="number" min="0" step="1">
+                </div>
+
+                <div class="campo">
+                    <label for="fecha-estimada-embarque">ETA</label>
+                    <input
+                        id="fecha-estimada-embarque"
+                        type="datetime-local"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="fecha-llegada-embarque">
+                        Confirmación de llegada
+                    </label>
+                    <input id="fecha-llegada-embarque" type="datetime-local">
+                </div>
+
+                <div class="campo">
+                    <label for="fecha-control-ingreso-embarque">
+                        Confirmación de control / ingreso
+                    </label>
+                    <input
+                        id="fecha-control-ingreso-embarque"
+                        type="datetime-local"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="fecha-crossdocking-embarque">
+                        Confirmación de crossdocking
+                    </label>
+                    <input
+                        id="fecha-crossdocking-embarque"
+                        type="datetime-local"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="fecha-almacenamiento-embarque">
+                        Confirmación de almacenamiento
+                    </label>
+                    <input
+                        id="fecha-almacenamiento-embarque"
+                        type="datetime-local"
+                    >
+                </div>
+            </div>
+
+            <div class="metas-formulario-embarque">
+                <strong>Metas operativas por contenedor</strong>
+                <span>Control / ingreso: 48 h desde la llegada.</span>
+                <span>Crossdocking: 48 h desde el control.</span>
+                <span>Almacenamiento: 72 h desde el control.</span>
+                <p id="vista-previa-metas-embarque" aria-live="polite">
+                    Confirmá la llegada para calcular los vencimientos.
+                </p>
+            </div>
+
+            <div class="campo campo-amplio">
+                <label for="observaciones-embarque">Observaciones</label>
+                <textarea
+                    id="observaciones-embarque"
+                    rows="3"
+                    placeholder="Desvíos, prioridades, documentación pendiente u otros datos"
+                ></textarea>
+            </div>
+
+            <div class="acciones-formulario">
+                <button type="submit" class="boton-primario">
+                    Guardar embarque
+                </button>
+                <button
+                    id="cancelar-edicion-embarque"
+                    type="button"
+                    class="boton-secundario"
+                    hidden
+                >
+                    Cancelar edición
+                </button>
+            </div>
+        </form>
+
+        <p id="mensaje-embarques" class="mensaje" aria-live="polite"></p>
+    </div>
+
+    <div class="dashboard resumen-inasistencias">
+        <div class="tarjeta-resumen">
+            <h3>Embarques activos</h3>
+            <p id="total-embarques" class="numero-resumen">0</p>
+            <span>Pendientes o en almacenaje</span>
+        </div>
+
+        <div class="tarjeta-resumen">
+            <h3>Próximos 7 días</h3>
+            <p id="total-embarques-proximos" class="numero-resumen">0</p>
+            <span>Según fecha estimada</span>
+        </div>
+
+        <div class="tarjeta-resumen">
+            <h3>Metas vencidas</h3>
+            <p id="total-embarques-demorados" class="numero-resumen">0</p>
+            <span>Contenedores con al menos un hito vencido</span>
+        </div>
+
+        <div class="tarjeta-resumen">
+            <h3>Finalizados</h3>
+            <p id="total-embarques-finalizados" class="numero-resumen">0</p>
+            <span>Crossdocking y almacenamiento confirmados</span>
+        </div>
+    </div>
+
+    <div class="tarjeta">
+        <div class="cabecera-listado">
+            <div>
+                <h3>Plan de embarques</h3>
+                <p id="resultado-filtro-embarques" class="detalle-filtro"></p>
+            </div>
+        </div>
+
+        <div class="filtros-embarques">
+            <div class="campo campo-filtro">
+                <label for="filtro-operativa-embarques">Operativa</label>
+                <select id="filtro-operativa-embarques"></select>
+            </div>
+
+            <div class="campo campo-filtro">
+                <label for="filtro-estado-embarques">Estado</label>
+                <select id="filtro-estado-embarques"></select>
+            </div>
+
+            <div class="campo campo-filtro">
+                <label for="filtro-desde-embarques">ETA desde</label>
+                <input id="filtro-desde-embarques" type="date">
+            </div>
+
+            <div class="campo campo-filtro">
+                <label for="filtro-hasta-embarques">ETA hasta</label>
+                <input id="filtro-hasta-embarques" type="date">
+            </div>
+        </div>
+
+        <div class="contenedor-tabla">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Referencia</th>
+                        <th>Operativa</th>
+                        <th>Proveedor / origen</th>
+                        <th>Carga</th>
+                        <th>Volumen</th>
+                        <th>ETA</th>
+                        <th>Llegada confirmada</th>
+                        <th>Control / ingreso</th>
+                        <th>Crossdocking</th>
+                        <th>Almacenamiento</th>
+                        <th>Estado</th>
+                        <th>Observaciones</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-embarques"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
